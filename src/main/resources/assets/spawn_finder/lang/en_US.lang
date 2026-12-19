@@ -1,4 +1,4 @@
-customspawn.title=Custom Spawn Settings
+customspawn.title=Spawn Finder Settings
 customspawn.saved=Saved!
 customspawn.save=Save preset
 customspawn.reset=Reset
@@ -39,45 +39,30 @@ customspawn.msg.otherFound=Other Biomes Found: (%s)
 
 customspawn.config.category.general=0.General
 
-customspawn.config.disableCustomSpawn.title=Disable Custom Spawn
+customspawn.config.disableCustomSpawn.title=Disable Spawn Finder
 
 customspawn.config.hideSpawnMsg.title=Hide biomes message
-customspawn.config.hideSpawnMsg.shortdesc=Hide Spawn's biomes message on world creation
+customspawn.config.hideSpawnMsg.shortdesc=Hide Spawn's biomes message on world creation (default: %s)
 
 customspawn.config.onlyBiome.title=Spawn Only In Biome
-customspawn.config.onlyBiome.shortdesc=The only biome the player should spawn in
-
-customspawn.config.seedFilter.title=Seed filtering method
-customspawn.config.seedFilter.shortdesc=Cycle through seeds instead of moving Spawn to a suitable place
-
-
-customspawn.config.category.seedFiltering=1.Seed filtering method
+customspawn.config.onlyBiome.shortdesc=The only biome the player should spawn in (default: %s)
 
 customspawn.config.seedLimit.title=Seeds Limit
-customspawn.config.seedLimit.shortdesc=How many seed will get cycled before stopping
+customspawn.config.seedLimit.shortdesc=How many seed will get cycled before stopping (default: %s)
 
 
-customspawn.config.category.seedScanning=2.World scanning method
-
-customspawn.config.range.title=Scan Range
-customspawn.config.range.shortdesc=Range of valid spawn search
-
-customspawn.config.scanStep.title=Scan Interval
-customspawn.config.scanStep.shortdesc=How many blocks are skipped before attempting another spawn
-
-
-customspawn.config.category.wanted=3.Wanted Biomes
+customspawn.config.category.wanted=2.Wanted Biomes
 
 customspawn.config.wantedBiomes.title=Wanted Biomes in Spawn
 customspawn.config.wantedBiomes.shortdesc=List of every biomes that should be in Spawn
 
 
-customspawn.config.category.unwanted=4.Unwanted biomes
+customspawn.config.category.unwanted=3.Unwanted biomes
 
 customspawn.config.unwantedBiomes.title=Unwanted Biomes in Spawn
 customspawn.config.unwantedBiomes.shortdesc=List of biomes that should NOT be in Spawn
 
 
-customspawn.config.category.suitable=5.Suitable Biomes
+customspawn.config.category.suitable=4.Suitable Biomes
 
-customspawn.config.suitableBiome.desc=Player can spawn in: %s
+customspawn.config.suitableBiome.desc=Player can spawn in: %s (default: %s)

@@ -1,16 +1,14 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.dravigen.custom_spawn.mixin",
+  "package": "net.dravigen.spawn_finder.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "IntCacheMx",
     "LoadingScreenRendererMixin",
-    "MapGenStrongholdMixin",
     "MinecraftServerMixin",
     "ServerConfigurationManagerMixin",
-    "WorldProviderMixin",
-    "WorldServerMixin"
+    "WorldProviderMixin"
   ],
   "client": [
     "GuiCreateWorldMixin"

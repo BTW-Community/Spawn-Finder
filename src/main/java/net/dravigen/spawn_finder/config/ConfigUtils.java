@@ -1,12 +1,10 @@
-package net.dravigen.custom_spawn.config;
+package net.dravigen.spawn_finder.config;
 
 import api.config.AddonConfig;
-import com.prupe.mcpatcher.mal.biome.BiomeAPI;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigValue;
 import com.typesafe.config.ConfigValueFactory;
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.minecraft.src.BiomeGenBase;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -16,7 +14,7 @@ import java.util.Map;
 
 public class ConfigUtils {
 	public static final String suitableBiomesKey = "suitable-biomes";
-	public static final String seedFilterKey = "seed-filter";
+	//public static final String seedFilterKey = "seed-filter";
 	public static final String seedLimitKey = "seed-limit";
 	public static final String onlyBiomeKey = "only-biome";
 	public static final String wantedBiomesInSpawnKey = "wanted-biomes-in-spawn";
@@ -45,25 +43,15 @@ public class ConfigUtils {
 				 "",
 				 "");
 		
-		config.registerString(seedFilterKey, "true");
-		register(seedFilterKey,
-				 Type.BOOLEAN,
-				 "customspawn.config.seedFilter.title",
-				 true,
-				 0,
-				 8,
-				 "customspawn.config.seedFilter.shortdesc",
-				 "");
-		
 		config.registerString(seedLimitKey, "4000");
 		register(seedLimitKey,
 				 Type.INT_SPECIAL,
 				 "customspawn.config.seedLimit.title",
-				 4000,
+				 8000,
 				 500,
 				 100000,
 				 "customspawn.config.seedLimit.shortdesc",
-				 "customspawn.config.category.seedFiltering");
+				 "");
 		
 		config.registerString(onlyBiomeKey, "none");
 		register(onlyBiomeKey,
@@ -75,6 +63,7 @@ public class ConfigUtils {
 				 "customspawn.config.onlyBiome.shortdesc",
 				 "");
 		
+		/*
 		config.registerString(rangeKey, "2048");
 		register(rangeKey,
 				 Type.INT,
@@ -94,6 +83,7 @@ public class ConfigUtils {
 				 256,
 				 "customspawn.config.scanStep.shortdesc",
 				 "customspawn.config.category.seedScanning");
+		*/
 		
 		config.registerString(hideSpawnMsgKey, "false");
 		register(hideSpawnMsgKey,
@@ -125,14 +115,8 @@ public class ConfigUtils {
 				 "customspawn.config.unwantedBiomes.shortdesc",
 				 "customspawn.config.category.unwanted");
 		
-		ArrayList<BiomeGenBase> biomesToSpawnIn = new ArrayList<>();
-		biomesToSpawnIn.add(BiomeGenBase.forest);
-		biomesToSpawnIn.add(BiomeGenBase.plains);
-		biomesToSpawnIn.add(BiomeGenBase.taiga);
-		biomesToSpawnIn.add(BiomeGenBase.taigaHills);
-		biomesToSpawnIn.add(BiomeGenBase.forestHills);
-		
-		for (BiomeGenBase biome : CustomSpawnAddon.allBiomes) {
+		/*
+		for (BiomeGenBase biome : SpawnFinderAddon.allBiomes) {
 			String name = biome.biomeName.replace(" ", "");
 			String path = suitableBiomesKey + "." + name;
 			boolean defaultValue = biomesToSpawnIn.contains(biome);
@@ -146,7 +130,7 @@ public class ConfigUtils {
 					 8,
 					 "customspawn.config.suitableBiome.desc",
 					 "customspawn.config.category.suitable");
-		}
+		}*/
 	}
 	
 	public static void reloadConfigs(AddonConfig config) {
@@ -169,40 +153,40 @@ public class ConfigUtils {
 	}
 	
 	public static void updateInternalConfigs() {
-		CustomSpawnAddon.wantedBiomesInSpawn.clear();
-		CustomSpawnAddon.unwantedBiomesInSpawn.clear();
-		CustomSpawnAddon.spawneableBiomes.clear();
-		CustomSpawnAddon.unSpawneableBiomes.clear();
+		SpawnFinderAddon.wantedBiomesInSpawn.clear();
+		SpawnFinderAddon.unwantedBiomesInSpawn.clear();
+		//SpawnFinderAddon.spawneableBiomes.clear();
+		SpawnFinderAddon.unSpawneableBiomes.clear();
 		
 		String[] splitu = configValues.get(wantedBiomesInSpawnKey).toString().split(",");
 		String[] splitw = configValues.get(unwantedBiomesInSpawnKey).toString().split(",");
 		
 		for (int i = 0; i < splitu.length; i++) {
-			if (i == 0) CustomSpawnAddon.wantedBiomesInSpawn.add(i, "none");
-			else CustomSpawnAddon.wantedBiomesInSpawn.add(i, splitu[i]);
+			if (i == 0) SpawnFinderAddon.wantedBiomesInSpawn.add(i, "none");
+			else SpawnFinderAddon.wantedBiomesInSpawn.add(i, splitu[i]);
 		}
 		
 		for (int i = 0; i < splitw.length; i++) {
-			if (i == 0) CustomSpawnAddon.unwantedBiomesInSpawn.add(i, "none");
-			else CustomSpawnAddon.unwantedBiomesInSpawn.add(i, splitw[i]);
+			if (i == 0) SpawnFinderAddon.unwantedBiomesInSpawn.add(i, "none");
+			else SpawnFinderAddon.unwantedBiomesInSpawn.add(i, splitw[i]);
 		}
 		
-		CustomSpawnAddon.onlyBiome = configValues.get(onlyBiomeKey).toString();
-		
-		for (String biomeName : CustomSpawnAddon.allBiomesName) {
+		SpawnFinderAddon.onlyBiome = configValues.get(onlyBiomeKey).toString();
+		/*
+		for (String biomeName : SpawnFinderAddon.allBiomesName) {
 			if (Boolean.parseBoolean(configValues.get(suitableBiomesKey + "." + biomeName).toString()) ||
-					biomeName.equalsIgnoreCase(CustomSpawnAddon.onlyBiome)) {
-				CustomSpawnAddon.spawneableBiomes.add(biomeName);
-				CustomSpawnAddon.spawneableBiomesGen.add(BiomeAPI.findBiomeByName(biomeName));
+					biomeName.equalsIgnoreCase(SpawnFinderAddon.onlyBiome)) {
+				SpawnFinderAddon.spawneableBiomes.add(biomeName);
+				SpawnFinderAddon.spawneableBiomesGen.add(BiomeAPI.findBiomeByName(biomeName));
 			}
 			else {
-				CustomSpawnAddon.unSpawneableBiomes.add(biomeName);
+				SpawnFinderAddon.unSpawneableBiomes.add(biomeName);
 			}
-		}
+		}*/
 		
-		CustomSpawnAddon.range = Integer.parseInt(configValues.get(rangeKey).toString());
+		//SpawnFinderAddon.range = Integer.parseInt(configValues.get(rangeKey).toString());
 		
-		CustomSpawnAddon.scanStep = Integer.parseInt(configValues.get(scanStepKey).toString());
+		//SpawnFinderAddon.scanStep = Integer.parseInt(configValues.get(scanStepKey).toString());
 	}
 	
 	public static int getInt(String id) {
@@ -240,7 +224,7 @@ public class ConfigUtils {
 			configValues.put(id, value);
 			
 			try {
-				AddonConfig addonConfig = CustomSpawnAddon.getInstance().addonConfig;
+				AddonConfig addonConfig = SpawnFinderAddon.getInstance().addonConfig;
 				
 				Field configField = AddonConfig.class.getDeclaredField("currentConfig");
 				configField.setAccessible(true);

@@ -1,15 +1,21 @@
-package net.dravigen.custom_spawn.gui;
+package net.dravigen.spawn_finder.gui;
 
 import api.config.AddonConfig;
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.dravigen.custom_spawn.config.BaseSetting;
-import net.dravigen.custom_spawn.config.ConfigUtils;
-import net.dravigen.custom_spawn.util.LocalizationUtil;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
+import net.dravigen.spawn_finder.config.BaseSetting;
+import net.dravigen.spawn_finder.config.ConfigUtils;
+import net.dravigen.spawn_finder.util.LocalizationUtil;
 import net.minecraft.src.*;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -89,9 +95,9 @@ public class GuiCustomSpawn extends GuiScreen {
 			else if (setting.type() == ConfigUtils.Type.STRING) {
 				String currentValue = ConfigUtils.getString(setting.id());
 				
-				int index = CustomSpawnAddon.allBiomesName.size();
+				int index = SpawnFinderAddon.spawneableBiomesGen.size();
 				
-				List<String> allBiomes = CustomSpawnAddon.allBiomesName;
+				List<String> allBiomes = SpawnFinderAddon.spawneableBiomes;
 				
 				for (String b : allBiomes) {
 					if (b.equalsIgnoreCase(currentValue)) {
@@ -148,9 +154,9 @@ public class GuiCustomSpawn extends GuiScreen {
 					return;
 				}
 				
-				int index = CustomSpawnAddon.allBiomesName.size();
+				int index = SpawnFinderAddon.allBiomesName.size();
 				
-				List<String> allBiomes = CustomSpawnAddon.allBiomesName;
+				List<String> allBiomes = SpawnFinderAddon.allBiomesName;
 				
 				for (String b : allBiomes) {
 					if (b.equalsIgnoreCase(currentValue)) {
@@ -162,8 +168,8 @@ public class GuiCustomSpawn extends GuiScreen {
 				
 				String newValue;
 				
-				List<String> uwBiomes = new ArrayList<>(CustomSpawnAddon.unwantedBiomesInSpawn);
-				List<String> wBiomes = new ArrayList<>(CustomSpawnAddon.wantedBiomesInSpawn);
+				List<String> uwBiomes = new ArrayList<>(SpawnFinderAddon.unwantedBiomesInSpawn);
+				List<String> wBiomes = new ArrayList<>(SpawnFinderAddon.wantedBiomesInSpawn);
 				
 				if (!wBiomes.isEmpty()) {
 					wBiomes.remove(0);
@@ -285,15 +291,21 @@ public class GuiCustomSpawn extends GuiScreen {
 							mouseY <= itemMouseYEnd) {
 						String descKey = setting.description();
 						
+						
+						
+						String defaultValue = setting.defaultValue() instanceof Boolean bool ? (bool ?
+								I18n.getString("customspawn.true") : I18n.getString("customspawn.false")) : setting.defaultValue() instanceof String s ? LocalizationUtil.localizeBiome(s) : String.valueOf(setting.defaultValue());
+						
 						if (descKey != null && descKey.startsWith("customspawn.config.")) {
-							
+							/*
 							if (descKey.equals("customspawn.config.suitableBiome.desc")) {
-								hoveredDescription = String.format(I18n.getString(descKey),
-																   LocalizationUtil.localizeSettingName(setting));
+								hoveredDescription = I18n.getStringParams(descKey,
+																		  LocalizationUtil.localizeSettingName(setting),
+																		  defaultValue);
 							}
-							else {
-								hoveredDescription = I18n.getString(descKey);
-							}
+							else {*/
+								hoveredDescription = I18n.getStringParams(descKey, defaultValue);
+							//}
 						}
 						else {
 							hoveredDescription = descKey;
@@ -576,10 +588,29 @@ public class GuiCustomSpawn extends GuiScreen {
 				handleSettingInteraction(button.id);
 			}
 			else if (button.id == buttonIDStart - 10) {
-				AddonConfig addonConfig = CustomSpawnAddon.getInstance().addonConfig;
+				AddonConfig addonConfig = SpawnFinderAddon.getInstance().addonConfig;
 				
-				addonConfig.hasChanged = true;
-				addonConfig.readAndWriteConfig();
+				File configFile = addonConfig.getConfigFilePath().toFile();
+				
+				try {
+					if (!configFile.exists()) {
+						Files.createFile(configFile.toPath());
+					}
+					
+					BufferedWriter writer = Files.newBufferedWriter(configFile.toPath(), StandardOpenOption.TRUNCATE_EXISTING);
+					writer.write(addonConfig.render());
+					writer.close();
+				} catch (IOException e) {
+					try {
+						Field changedField = AddonConfig.class.getDeclaredField("hasChanged");
+						changedField.setAccessible(true);
+						changedField.setBoolean(addonConfig, true);
+						
+						addonConfig.readAndWriteConfig();
+					} catch (Exception ex) {
+						ex.printStackTrace();
+					}
+				}
 				
 				saved = true;
 				timeSinceSaved = System.currentTimeMillis();
@@ -625,12 +656,12 @@ public class GuiCustomSpawn extends GuiScreen {
 	@Override
 	public void onGuiClosed() {
 		ConfigUtils.setValue(ConfigUtils.unwantedBiomesInSpawnKey,
-							 CustomSpawnAddon.unwantedBiomesInSpawn.toString()
+							 SpawnFinderAddon.unwantedBiomesInSpawn.toString()
 									 .replace(" ", "")
 									 .replace("[", "")
 									 .replace("]", ""));
 		ConfigUtils.setValue(ConfigUtils.wantedBiomesInSpawnKey,
-							 CustomSpawnAddon.wantedBiomesInSpawn.toString()
+							 SpawnFinderAddon.wantedBiomesInSpawn.toString()
 									 .replace(" ", "")
 									 .replace("[", "")
 									 .replace("]", ""));

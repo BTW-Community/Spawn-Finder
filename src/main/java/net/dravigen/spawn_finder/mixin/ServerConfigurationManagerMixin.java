@@ -1,7 +1,7 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.dravigen.custom_spawn.config.ConfigUtils;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
+import net.dravigen.spawn_finder.config.ConfigUtils;
 import net.minecraft.src.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.dravigen.custom_spawn.CustomSpawnAddon.*;
+import static net.dravigen.spawn_finder.SpawnFinderAddon.*;
 
 @Mixin(ServerConfigurationManager.class)
 public abstract class ServerConfigurationManagerMixin {
@@ -21,10 +21,10 @@ public abstract class ServerConfigurationManagerMixin {
 	private void sendFoundBiomesInSpawn(INetworkManager par1INetworkManager, EntityPlayerMP mp, CallbackInfo ci) {
 		if (ConfigUtils.getBoolean(ConfigUtils.hideSpawnMsgKey)) return;
 		
-		if (allBiomeFound.isEmpty() && wantedBiomesFound.isEmpty() && unwantedBiomesFound.isEmpty()) return;
+		if (allBiomeFound.isEmpty() || (wantedBiomesFound.isEmpty() && unwantedBiomesFound.isEmpty())) return;
 		
-		List<String> uwBiomes = new ArrayList<>(CustomSpawnAddon.unwantedBiomesInSpawn);
-		List<String> wBiomes = new ArrayList<>(CustomSpawnAddon.wantedBiomesInSpawn);
+		List<String> uwBiomes = new ArrayList<>(SpawnFinderAddon.unwantedBiomesInSpawn);
+		List<String> wBiomes = new ArrayList<>(SpawnFinderAddon.wantedBiomesInSpawn);
 		
 		if (!wBiomes.isEmpty()) {
 			wBiomes.remove(0);

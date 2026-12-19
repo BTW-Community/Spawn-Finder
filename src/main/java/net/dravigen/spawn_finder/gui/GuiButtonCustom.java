@@ -1,4 +1,4 @@
-package net.dravigen.custom_spawn.gui;
+package net.dravigen.spawn_finder.gui;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

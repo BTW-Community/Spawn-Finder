@@ -1,12 +1,12 @@
-package net.dravigen.custom_spawn.util;
+package net.dravigen.spawn_finder.util;
 
-import net.dravigen.custom_spawn.config.ConfigUtils;
+import net.dravigen.spawn_finder.config.ConfigUtils;
 import net.minecraft.src.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
-import static net.dravigen.custom_spawn.CustomSpawnAddon.*;
+import static net.dravigen.spawn_finder.SpawnFinderAddon.*;
 
 public class SeedSearchTask implements Runnable {
 	private final AtomicLong attemptCounter;
@@ -120,14 +120,15 @@ public class SeedSearchTask implements Runnable {
 					break;
 				}
 				
-				if (!allBiomesName.contains(onlyBiome)) {
+				/*if (!allBiomesName.contains(onlyBiome)) {
 					if (!ConfigUtils.getBoolean(ConfigUtils.suitableBiomesKey + "." + centerName)) {
 						i = newSeed();
 						
 						continue;
 					}
 				}
-				else if (!onlyBiome.equalsIgnoreCase(centerName)) {
+				else*/
+				if (allBiomesName.contains(onlyBiome) && !onlyBiome.equalsIgnoreCase(centerName)) {
 					i = newSeed();
 					
 					continue;
@@ -169,6 +170,12 @@ public class SeedSearchTask implements Runnable {
 					}
 				}
 				
+				if (maxScore == 0) {
+					bestChunk = chunkPosition;
+					bestScore = currentDiversityScore;
+					bestSeed = i;
+					break;
+				}
 				
 				if (currentDiversityScore > bestScore) {
 					bestChunk = chunkPosition;

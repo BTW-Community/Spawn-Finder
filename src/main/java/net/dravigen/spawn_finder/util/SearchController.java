@@ -1,6 +1,6 @@
-package net.dravigen.custom_spawn.util;
+package net.dravigen.spawn_finder.util;
 
-import net.dravigen.custom_spawn.CustomSpawnAddon;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
 import net.minecraft.src.ChunkPosition;
 
 import java.util.concurrent.ExecutorService;
@@ -24,8 +24,8 @@ public class SearchController {
 	
 	public void startSearch() {
 		this.searching = true;
-		CustomSpawnAddon.isSearching = true;
-		this.bestScore = 0;
+		SpawnFinderAddon.isSearching = true;
+		this.bestScore = -1;
 		this.foundSeed = null;
 		this.foundChunk = null;
 		this.attemptCounter.set(0);

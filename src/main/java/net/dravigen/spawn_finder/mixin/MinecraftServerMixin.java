@@ -1,6 +1,6 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
-import net.dravigen.custom_spawn.CustomSpawnAddon;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.src.WorldServer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +16,7 @@ public abstract class MinecraftServerMixin {
 	@Redirect(method = "initialWorldChunkLoad", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;outputPercentRemaining(Ljava/lang/String;I)V"))
 	private void getProgress(MinecraftServer instance, String par1Str, int par2) {
 		this.outputPercentRemaining(par1Str, par2);
-		CustomSpawnAddon.loadingProgress = par2;
+		SpawnFinderAddon.loadingProgress = par2;
 	}
 	
 	@Redirect(method = "stopServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/src/WorldServer;flush()V"))

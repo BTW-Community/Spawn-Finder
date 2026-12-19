@@ -12,23 +12,20 @@
     "sources": "https://github.com/BTW-Community/Custom-Spawn"
   },
   "license": "CC-BY-4.0",
-  "icon": "assets/custom_spawn/icon.jpg",
+  "icon": "assets/spawn_finder/icon.jpg",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "net.dravigen.custom_spawn.CustomSpawnMod"
-    ],
     "btw:addon": [
-      "net.dravigen.custom_spawn.CustomSpawnAddon"
+      "net.dravigen.spawn_finder.SpawnFinderAddon"
     ]
   },
   "custom": {
     "btw:addon_prefix": "EX"
   },
   "mixins": [
-    "custom_spawn.mixins.json"
+    "spawn_finder.mixins.json"
   ],
-  "accessWidener" : "CustomSpawn.accessWidener",
+  "accessWidener" : "SpawnFinder.accessWidener",
   "depends": {
     "fabricloader": ">=0.14.19",
     "minecraft": "1.6.4",

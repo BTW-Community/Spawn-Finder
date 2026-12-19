@@ -1,19 +1,6 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
-import net.dravigen.custom_spawn.config.ConfigUtils;
-import net.minecraft.src.*;
-import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
-
-import java.util.List;
-import java.util.Random;
-
-import static net.dravigen.custom_spawn.CustomSpawnAddon.*;
-
+/*
 @Mixin(WorldServer.class)
 public abstract class WorldServerMixin extends World {
 	@Shadow
@@ -76,4 +63,4 @@ public abstract class WorldServerMixin extends World {
 		
 		return customSpawnCoord;
 	}
-}
+}*/

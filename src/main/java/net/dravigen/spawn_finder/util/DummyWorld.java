@@ -1,4 +1,4 @@
-package net.dravigen.custom_spawn.util;
+package net.dravigen.spawn_finder.util;
 
 import api.world.data.DataEntry;
 import btw.world.BTWDifficulties;

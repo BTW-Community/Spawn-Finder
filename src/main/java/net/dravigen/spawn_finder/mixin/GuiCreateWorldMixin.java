@@ -1,9 +1,9 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
-import net.dravigen.custom_spawn.config.ConfigUtils;
-import net.dravigen.custom_spawn.gui.GuiButtonCustom;
-import net.dravigen.custom_spawn.gui.GuiCustomSpawn;
-import net.dravigen.custom_spawn.gui.GuiSeedSearching;
+import net.dravigen.spawn_finder.config.ConfigUtils;
+import net.dravigen.spawn_finder.gui.GuiButtonCustom;
+import net.dravigen.spawn_finder.gui.GuiCustomSpawn;
+import net.dravigen.spawn_finder.gui.GuiSeedSearching;
 import net.minecraft.src.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -55,7 +55,7 @@ public abstract class GuiCreateWorldMixin extends GuiScreen {
 												0,
 												0,
 												"",
-												new ResourceLocation("custom_spawn:textures/gui/texture.png")));
+												new ResourceLocation("spawn_finder:textures/gui/texture.png")));
 	}
 	
 	@Inject(method = "actionPerformed", at = @At("HEAD"), cancellable = true)

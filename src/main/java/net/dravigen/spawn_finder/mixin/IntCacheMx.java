@@ -1,7 +1,7 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.dravigen.custom_spawn.config.ConfigUtils;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
+import net.dravigen.spawn_finder.config.ConfigUtils;
 import net.minecraft.src.IntCache;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,14 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class IntCacheMx {
 	@Inject(method = "getIntCache", at = @At("HEAD"), cancellable = true)
 	private static void bypassGetIntCache(int i, CallbackInfoReturnable<int[]> cir) {
-		if (ConfigUtils.getBoolean(ConfigUtils.disableCustomSpawnKey) || !CustomSpawnAddon.isSearching) return;
+		if (ConfigUtils.getBoolean(ConfigUtils.disableCustomSpawnKey) || !SpawnFinderAddon.isSearching) return;
 		
 		cir.setReturnValue(new int[i]);
 	}
 	
 	@Inject(method = "resetIntCache", at = @At("HEAD"), cancellable = true)
 	private static void bypassResetIntCache(CallbackInfo ci) {
-		if (ConfigUtils.getBoolean(ConfigUtils.disableCustomSpawnKey) || !CustomSpawnAddon.isSearching) return;
+		if (ConfigUtils.getBoolean(ConfigUtils.disableCustomSpawnKey) || !SpawnFinderAddon.isSearching) return;
 		
 		ci.cancel();
 	}

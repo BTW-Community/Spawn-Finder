@@ -1,4 +1,4 @@
-package net.dravigen.custom_spawn.util;
+package net.dravigen.spawn_finder.util;
 
 import net.minecraft.src.*;
 

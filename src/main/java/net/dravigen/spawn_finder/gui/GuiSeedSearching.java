@@ -1,13 +1,12 @@
-package net.dravigen.custom_spawn.gui;
+package net.dravigen.spawn_finder.gui;
 
 import api.world.difficulty.DifficultyParam;
 import btw.world.BTWDifficulties;
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.dravigen.custom_spawn.config.ConfigUtils;
-import net.dravigen.custom_spawn.util.SearchController;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
+import net.dravigen.spawn_finder.util.SearchController;
 import net.minecraft.src.*;
 
-import static net.dravigen.custom_spawn.CustomSpawnAddon.*;
+import static net.dravigen.spawn_finder.SpawnFinderAddon.*;
 
 public class GuiSeedSearching extends GuiScreen {
 	private final SearchController controller;
@@ -51,12 +50,18 @@ public class GuiSeedSearching extends GuiScreen {
 			status = I18n.getStringParams("customspawn.loading.attempts", controller.getAttempts());
 		}
 		else {
-			this.getSeedSpawnBiomes(new WorldChunkManager(controller.getFoundSeed(),
+			Long foundSeed = controller.getFoundSeed();
+			
+			if (foundSeed == null) {
+				foundSeed = controller.startSeed;
+			}
+			
+			this.getSeedSpawnBiomes(new WorldChunkManager(foundSeed,
 														  WorldType.worldTypes[this.worldTypeId]),
 									controller.getFoundChunk());
-			this.createWorld(controller.getFoundSeed());
+			this.createWorld(foundSeed);
 			
-			CustomSpawnAddon.isSearching = false;
+			SpawnFinderAddon.isSearching = false;
 			this.mc.displayGuiScreen(null);
 		}
 		
@@ -93,7 +98,7 @@ public class GuiSeedSearching extends GuiScreen {
 			controller.stopSearch();
 		}
 		
-		CustomSpawnAddon.isSearching = false;
+		SpawnFinderAddon.isSearching = false;
 	}
 	
 	public void getSeedSpawnBiomes(WorldChunkManager manager, ChunkPosition chunk) {
@@ -117,10 +122,7 @@ public class GuiSeedSearching extends GuiScreen {
 		BiomeGenBase centerBiome = BiomeGenBase.biomeList[centerBiomeInt];
 		String centerName = centerBiome.biomeName.replace(" ", "");
 		
-		if (!allBiomesName.contains(onlyBiome)) {
-			if (!ConfigUtils.getBoolean(ConfigUtils.suitableBiomesKey + "." + centerName)) return;
-		}
-		else if (!onlyBiome.equalsIgnoreCase(centerName)) return;
+		if (allBiomesName.contains(onlyBiome) && !onlyBiome.equalsIgnoreCase(centerName)) return;
 		
 		int minBiomeX = centerX - SPAWN_RADIUS >> 2;
 		int minBiomeZ = centerZ - SPAWN_RADIUS >> 2;

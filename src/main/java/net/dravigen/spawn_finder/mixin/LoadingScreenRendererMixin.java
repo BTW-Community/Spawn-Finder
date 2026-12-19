@@ -1,4 +1,4 @@
-package net.dravigen.custom_spawn.mixin;
+package net.dravigen.spawn_finder.mixin;
 
 import net.minecraft.src.I18n;
 import net.minecraft.src.LoadingScreenRenderer;
@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static net.dravigen.custom_spawn.CustomSpawnAddon.attempts;
-import static net.dravigen.custom_spawn.CustomSpawnAddon.loadingProgress;
+import static net.dravigen.spawn_finder.SpawnFinderAddon.attempts;
+import static net.dravigen.spawn_finder.SpawnFinderAddon.loadingProgress;
 
 @Mixin(LoadingScreenRenderer.class)
 public abstract class LoadingScreenRendererMixin {

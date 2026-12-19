@@ -1,21 +1,20 @@
-package net.dravigen.custom_spawn;
+package net.dravigen.spawn_finder;
 
 import api.AddonHandler;
 import api.BTWAddon;
 import api.config.AddonConfig;
-import net.dravigen.custom_spawn.config.ConfigUtils;
+import net.dravigen.spawn_finder.config.ConfigUtils;
 import net.minecraft.src.*;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public class CustomSpawnAddon extends BTWAddon {
+public class SpawnFinderAddon extends BTWAddon {
 	public static ChunkPosition customSpawnCoord = null;
 	public static int attempts = 0;
 	
-	public static int range = 4096;
-	public static int scanStep = 64;
-	public static Set<String> spawneableBiomes = new TreeSet<>();
+	//public static int range = 4096;
+	//public static int scanStep = 64;
+	public static List<String> spawneableBiomes = new ArrayList<>();
 	public static List<BiomeGenBase> spawneableBiomesGen = new ArrayList<>();
 	public static Set<String> unSpawneableBiomes = new TreeSet<>();
 	public static List<String> wantedBiomesInSpawn = new ArrayList<>();
@@ -27,10 +26,10 @@ public class CustomSpawnAddon extends BTWAddon {
 	public static Set<String> wantedBiomesFound = new TreeSet<>();
 	public static Set<String> unwantedBiomesFound = new TreeSet<>();
 	public static int loadingProgress = 0;
-	private static CustomSpawnAddon instance;
+	private static SpawnFinderAddon instance;
 	public static boolean isSearching = false;
 	
-	public CustomSpawnAddon() {
+	public SpawnFinderAddon() {
 		super();
 		instance = this;
 	}
@@ -38,14 +37,14 @@ public class CustomSpawnAddon extends BTWAddon {
 	public static BTWAddon getInstance() {
 		return instance;
 	}
-	
+	/*
 	public static @NotNull ChunkPosition createCustomSpawn(WorldChunkManager manager) {
 		return createCustomSpawn(null, manager);
 	}
 	
 	public static @NotNull ChunkPosition createCustomSpawn(WorldServer server, WorldChunkManager manager) {
-		List<String> uwBiomes = new ArrayList<>(CustomSpawnAddon.unwantedBiomesInSpawn);
-		List<String> wBiomes = new ArrayList<>(CustomSpawnAddon.wantedBiomesInSpawn);
+		List<String> uwBiomes = new ArrayList<>(SpawnFinderAddon.unwantedBiomesInSpawn);
+		List<String> wBiomes = new ArrayList<>(SpawnFinderAddon.wantedBiomesInSpawn);
 		
 		if (!wBiomes.isEmpty()) {
 			wBiomes.remove(0);
@@ -287,9 +286,11 @@ public class CustomSpawnAddon extends BTWAddon {
 		return new ChunkPosition(x0, 0, z0);
 	}
 	
+	
 	public static boolean isUsingFilteredSeed() {
 		return ConfigUtils.getBoolean(ConfigUtils.seedFilterKey);
 	}
+	*/
 	
 	@Override
 	public void preInitialize() {
@@ -300,6 +301,16 @@ public class CustomSpawnAddon extends BTWAddon {
 			
 			allBiomesName.add(biome.biomeName.replace(" ", ""));
 			allBiomes.add(biome);
+		}
+		
+		spawneableBiomesGen.add(BiomeGenBase.forest);
+		spawneableBiomesGen.add(BiomeGenBase.plains);
+		spawneableBiomesGen.add(BiomeGenBase.taiga);
+		spawneableBiomesGen.add(BiomeGenBase.taigaHills);
+		spawneableBiomesGen.add(BiomeGenBase.forestHills);
+		
+		for (BiomeGenBase biome : spawneableBiomesGen) {
+			spawneableBiomes.add(biome.biomeName);
 		}
 	}
 	

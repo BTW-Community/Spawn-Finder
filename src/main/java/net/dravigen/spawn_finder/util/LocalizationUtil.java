@@ -1,8 +1,8 @@
 // java
-package net.dravigen.custom_spawn.util;
+package net.dravigen.spawn_finder.util;
 
-import net.dravigen.custom_spawn.CustomSpawnAddon;
-import net.dravigen.custom_spawn.config.BaseSetting;
+import net.dravigen.spawn_finder.SpawnFinderAddon;
+import net.dravigen.spawn_finder.config.BaseSetting;
 import net.minecraft.src.BiomeGenBase;
 import net.minecraft.src.I18n;
 
@@ -43,7 +43,7 @@ public final class LocalizationUtil {
 			return I18n.getString(name);
 		}
 		
-		for (BiomeGenBase biome : CustomSpawnAddon.allBiomes) {
+		for (BiomeGenBase biome : SpawnFinderAddon.allBiomes) {
 			
 			if (biome == null) continue;
 			
